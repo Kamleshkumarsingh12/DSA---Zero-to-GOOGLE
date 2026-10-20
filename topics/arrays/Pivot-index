@@ -1,0 +1,56 @@
+https://leetcode.com/problems/find-pivot-index/submissions/2176983075/
+
+
+class Solution {
+    public int pivotIndex(int[] nums) {
+        int n = nums.length;
+        // int piv = -1;
+        // for(int i=0;i<n;i++)
+        // {
+        //     int lsum = 0;
+        //     int rsum = 0;
+        //     for(int j=0;j<i;j++)
+        //     {
+        //         lsum += nums[j];
+        //     }
+        //     for(int k=i+1;k<n;k++)
+        //     {
+        //         rsum += nums[k];
+        //     }
+        //     if(lsum == rsum)
+        //     {
+        //         return i;
+        //     }
+        // }
+        // return -1;
+
+        int lsum = 0;
+        int Tsum = 0;
+        for(int i=0;i<n;i++)
+        {
+            Tsum += nums[i];
+        }
+        
+        for(int i=0;i<n;i++)
+        {
+            int rsum = Tsum - lsum - nums[i];
+            if(lsum == rsum)
+            {
+                return i;
+            }
+            lsum += nums[i];
+        }
+        return -1;
+        
+
+    }
+}
+
+
+
+
+Bruteforce toh humne dekhliya: lsum aur rsum ko individually calculate karke humne check kiya sahi hai ya nai, if lsum == rsum, then woh pivot index hai.
+
+OPtimised approach mein using prefix sum, 
+TOTAL SUM = RSUM + LSUM + A[i]
+This is how you calculate rsum, lsum, and that is how you compare both lsum and rsum to check the pivot
